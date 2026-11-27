@@ -4,50 +4,82 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kofferwort-Raten – Mixikon</title>
-<meta name="description" content="Zwei Wörter, ein Kofferwort: Welches steckt drin? Das Ratespiel von Mixikon, dem Lexikon der Kofferwörter. Kostenlos, ohne Anmeldung.">
+<meta name="description" content="Zwei Wörter, ein Kofferwort: Welches steckt drin? Das Ratespiel von Mixikon, dem Lexikon der Kofferwörter – mit Tagesrätsel für alle gleich, Serie und Statistik. Kostenlos, ohne Anmeldung.">
 <meta property="og:title" content="Kofferwort-Raten – Mixikon">
+<meta property="og:description" content="Jeden Tag ein Kofferwort zum Auspacken – für alle dasselbe. Kostenlos, ohne Anmeldung.">
 <meta property="og:url" content="https://mixikon.com/spiel">
+<link rel="canonical" href="https://mixikon.com/spiel">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Instrument+Sans:wght@400;600;700&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316182A'/%3E%3Ctext x='16' y='23' font-family='Arial Black,Arial' font-weight='900' font-size='19' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
+<script src="https://store.cleebration.com/leiste.js" defer></script>
+<script src="https://store.cleebration.com/tipp.js" defer></script>
 <style>
-:root{--bg:#F3F4F8;--ink:#16182A;--muted:#5C6078;--a:#2648D8;--b:#D6336C;--ab:#7B3BC7;
+:root{--bg:#F3F4F8;--ink:#16182A;--muted:#5C6078;--a:#2648D8;--b:#D6336C;--ab:#7B3BC7;--line:#D5D7E2;
+  --glas:var(--cleeb-glas,rgba(243,244,248,.75));
   --display:"Unbounded","Arial Black",system-ui,sans-serif;--body:"Instrument Sans","Segoe UI",system-ui,sans-serif}
-@media (prefers-color-scheme: dark){:root{--bg:#11131F;--ink:#ECEDF5;--muted:#A3A7BF;--a:#7D9BFF;--b:#FF7AA8;--ab:#C08BFF;color-scheme:dark}}
+@media (prefers-color-scheme: dark){:root:not([data-cleeb-ton="hell"]){--bg:#11131F;--ink:#ECEDF5;--muted:#A3A7BF;--a:#7D9BFF;--b:#FF7AA8;--ab:#C08BFF;--line:#2C3047;--glas:var(--cleeb-glas,rgba(17,19,31,.75));color-scheme:dark}}
+:root[data-cleeb-ton="dunkel"]{--bg:#11131F;--ink:#ECEDF5;--muted:#A3A7BF;--a:#7D9BFF;--b:#FF7AA8;--ab:#C08BFF;--line:#2C3047;--glas:var(--cleeb-glas,rgba(17,19,31,.75));color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body);
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
-.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:calc(48px + 20px + env(safe-area-inset-top,0px));padding-bottom:40px}
+/* Rückfall, falls leiste.js nicht lädt */
+cleebration-leiste:not(:defined){position:fixed;top:0;left:0;right:0;z-index:50;height:calc(48px + env(safe-area-inset-top,0px));
+  padding:env(safe-area-inset-top,0px) 12px 0;display:flex;align-items:center;gap:6px;background:var(--glas);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+cleebration-leiste:not(:defined)::before{content:"cleebration";font-weight:800;margin-right:auto;order:-1}
+.tb{display:inline-flex;align-items:center;gap:6px;height:36px;min-width:36px;padding:0 10px;border-radius:999px;border:1px solid var(--line);
+  background:var(--glas);color:var(--ink);font:inherit;font-size:.9rem;cursor:pointer}
+.tb svg{width:18px;height:18px;flex:none}
+.wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:20px;min-width:0}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .logo{font:900 1.6rem var(--display);text-decoration:none;color:var(--ink)}
 .logo .wa{color:var(--a)}.logo .wab{color:var(--ab)}.logo .wb{color:var(--b)}
 header a.zurueck{color:var(--ink);font-weight:600}
 h1{font:700 clamp(1.6rem,5vw,2.4rem)/1.15 var(--display);margin:0;text-wrap:balance}
 p.lead{margin:0;color:var(--muted);max-width:60ch}
-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+footer{color:var(--muted);font-size:.9rem;line-height:1.8}
 footer a{color:inherit}
 </style>
 </head>
 <body>
+<cleebration-leiste tool="kofferwort">
+  <button class="tb" type="button" id="tStats" title="Statistik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></button>
+</cleebration-leiste>
 <div class="wrap">
   <header>
-    <a class="logo" href="/" aria-label="Mixikon – Startseite"><span class="wa">Mix</span><span class="wab">i</span><span class="wb">kon</span></a>
-    <a class="zurueck" href="/#lexikon">Zum Lexikon</a>
+    <a class="logo" href="/" aria-label="Mixikon"><span class="wa">Mix</span><span class="wab">i</span><span class="wb">kon</span></a>
+    <a class="zurueck" href="/#lexikon" data-t="zurueck">Zum Lexikon</a>
   </header>
-  <h1>Kofferwort-Raten</h1>
-  <p class="lead">Zwei Wörter, ein Koffer: Welches Kofferwort entsteht, wenn man sie zusammenpackt? Acht Wörter pro Runde – oder das Tagesrätsel: jeden Tag ein Kofferwort, das du wieder auspackst.</p>
+  <h1 data-t="titel">Kofferwort-Raten</h1>
+  <p class="lead" data-t="lead">Zwei Wörter, ein Koffer: Welches Kofferwort entsteht, wenn man sie zusammenpackt? Acht Wörter pro Runde – oder das Tagesrätsel: jeden Tag ein Kofferwort, das du wieder auspackst. Für alle dasselbe.</p>
   <div id="spiel" style="--sp-bg:#16182A;--sp-ink:#ECEDF5;--sp-akzent:#D6336C;--sp-akzent2:#7D9BFF;--sp-ok:#2E9E5B;--sp-font-display:var(--display);--sp-font-body:var(--body)"></div>
-  <noscript><p>Für das Spiel braucht dein Browser JavaScript.</p></noscript>
-  <p>Eigene Kofferwörter bauen? <a href="/">Zum Generator</a></p>
+  <noscript><p data-t="noscript">Für das Spiel braucht dein Browser JavaScript.</p></noscript>
+  <div id="tippOrt"></div>
+  <p><span data-t="eigene">Eigene Kofferwörter bauen?</span> <a href="/" data-t="generator">Zum Generator</a></p>
   <footer>
-    <span>mixikon.com · Ein Kunstprojekt von <a href="https://www.cleebration.com" target="_blank" rel="noopener">cleebration</a></span>
-    <a href="/impressum.html">Impressum &amp; Datenschutz</a>
+    mixikon.com · <span data-t="fuss">Ein Kunstprojekt von</span> <a href="https://www.cleebration.com" target="_blank" rel="noopener">cleebration</a>
+    · <a href="https://store.cleebration.com/?k=spiele" data-t="mehr">Mehr Spiele</a>
+    · <a href="/impressum.html" data-t="mxImp">Impressum &amp; Datenschutz</a>
+    · cleebration: <a href="https://cleebration.com/impressum" data-t="imp">Impressum</a> · <a href="https://cleebration.com/datenschutz" data-t="ds">Datenschutz</a>
   </footer>
 </div>
 <script type="module">
-  import { mount } from "/kofferwort-spiel.js";
-  mount(document.getElementById("spiel"));
+  import { mount, sprache, TXT } from "/kofferwort-spiel.js";
+  let L = sprache();
+  const texte = () => {
+    const T = TXT[L];
+    document.documentElement.lang = L; document.title = T.docTitle;
+    document.querySelectorAll("[data-t]").forEach((e) => { const k = e.dataset.t; if (typeof T[k] === "string") e.textContent = T[k]; });
+    document.getElementById("tStats").title = T.stats; document.getElementById("tStats").setAttribute("aria-label", T.stats);
+  };
+  texte();
+  const spiel = mount(document.getElementById("spiel"), { tippOrt: document.getElementById("tippOrt"), sprache: L });
+  document.getElementById("tStats").onclick = spiel.statistik;
+  // Sprache folgt der Leiste
+  const pruefSprache = () => { const n = sprache(); if (n !== L) { L = n; texte(); spiel.setzeSprache(L); } };
+  window.addEventListener("focus", pruefSprache); document.addEventListener("cleebration-sprache", pruefSprache); setInterval(pruefSprache, 3000);
 </script>
 </body>
 </html>
