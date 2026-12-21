@@ -93,7 +93,7 @@ export const sprache = () => {
   return (typeof navigator !== "undefined" && (navigator.language || "de").toLowerCase().startsWith("de")) ? "de" : "en";
 };
 // Ereignisse an den Store (ohne Personenbezug)
-export const ereignis = art => { try { navigator.sendBeacon && navigator.sendBeacon('https://store.cleebration.com/api/v1/ereignis', new Blob([JSON.stringify({ produkt: 'kofferwort', ereignis: art })], { type: 'application/json' })) } catch (e) {} };
+export const ereignis = art => { try { navigator.sendBeacon && navigator.sendBeacon('https://store.cleebration.com/api/v1/ereignis', new Blob([JSON.stringify({ produkt: 'kofferwort', ereignis: art })], { type: 'text/plain' })) } catch (e) {} };
 
 // ---------- Serie & Statistik (Tagesnummer statt Datum, sonst wie Vorbild) ----------
 export const leereStatistik = () => ({ gespielt: 0, geloest: 0, ohneHinweis: 0, serie: 0, beste: 0, letzter: null });
